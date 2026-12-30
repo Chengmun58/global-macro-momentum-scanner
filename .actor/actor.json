@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "global-macro-momentum-scanner",
+  "title": "Global Stock, ETF & Crypto Signal Scanner + Strategy Backtester",
+  "description": "Scan any global stocks, ETFs, commodities, or crypto tickers for real-time RSI, Bollinger Bands, Moving Averages, 60-day Momentum, and exact 2-year historical strategy backtest metrics (Buy & Hold vs MA Trend vs RSI vs Bollinger). Zero proxy cost, MCP & AI Agent ready.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

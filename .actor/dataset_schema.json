@@ -1,0 +1,61 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "symbol": { "type": "string", "title": "Symbol" },
+      "currency": { "type": "string", "title": "Currency" },
+      "lastDate": { "type": "string", "title": "Last Date" },
+      "price": { "type": "number", "title": "Price" },
+      "change1dPct": { "type": "number", "title": "1D %" },
+      "momentum60dPct": { "type": "number", "title": "60D Momentum %" },
+      "rsi14": { "type": ["number", "null"], "title": "RSI(14)" },
+      "drawdown52wPct": { "type": "number", "title": "52W Drawdown %" },
+      "signal": { "type": "string", "title": "Signal" },
+      "signalScore": { "type": "integer", "title": "Score (0-100)" },
+      "bestStrategy": { "type": "string", "title": "Best Historical Strategy" },
+      "bestStrategyReturnPct": { "type": "number", "title": "Best Strategy Return %" },
+      "buyHoldReturnPct": { "type": "number", "title": "Buy & Hold Return %" },
+      "buyHoldMaxDrawdownPct": { "type": "number", "title": "Buy & Hold Max DD %" },
+      "reasons": { "type": "array", "title": "Trigger Reasons" }
+    },
+    "required": ["symbol", "price", "signal", "signalScore", "bestStrategy"]
+  },
+  "views": {
+    "overview": {
+      "title": "Signals & Backtest Overview",
+      "transformation": {
+        "fields": [
+          "symbol",
+          "price",
+          "change1dPct",
+          "momentum60dPct",
+          "rsi14",
+          "signal",
+          "signalScore",
+          "bestStrategy",
+          "bestStrategyReturnPct",
+          "buyHoldReturnPct",
+          "lastDate"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "symbol": { "label": "Symbol", "format": "text" },
+          "price": { "label": "Price", "format": "number" },
+          "change1dPct": { "label": "1D %", "format": "number" },
+          "momentum60dPct": { "label": "60D Mom %", "format": "number" },
+          "rsi14": { "label": "RSI(14)", "format": "number" },
+          "signal": { "label": "Signal", "format": "text" },
+          "signalScore": { "label": "Score", "format": "number" },
+          "bestStrategy": { "label": "Best Strategy", "format": "text" },
+          "bestStrategyReturnPct": { "label": "Best Ret %", "format": "number" },
+          "buyHoldReturnPct": { "label": "B&H Ret %", "format": "number" },
+          "lastDate": { "label": "As Of", "format": "text" }
+        }
+      }
+    }
+  }
+}

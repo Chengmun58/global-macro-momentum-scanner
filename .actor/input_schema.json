@@ -1,0 +1,71 @@
+{
+  "title": "Global Stock, ETF & Crypto Signal + Backtest Input",
+  "description": "Enter any Yahoo Finance ticker symbols (US stocks/ETFs, Bursa Malaysia .KL, HK .HK, Gold GLD, Crypto BTC-USD) to scan live technical signals and run real historical strategy backtests.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "symbols": {
+      "title": "Ticker Symbols",
+      "type": "array",
+      "description": "List of Yahoo Finance symbols to scan and backtest (e.g. SPY, QQQ, NVDA, GLD, TLT, INDA, 1155.KL, BTC-USD).",
+      "default": ["SPY", "QQQ", "NVDA", "AAPL", "MSFT", "GLD", "TLT", "VGK", "EWJ", "INDA", "FXI", "1155.KL", "BTC-USD", "ETH-USD"],
+      "prefill": ["SPY", "QQQ", "NVDA", "GLD", "TLT", "INDA", "VGK", "BTC-USD", "ETH-USD"],
+      "editor": "stringList"
+    },
+    "historyRange": {
+      "title": "Historical Backtest Window",
+      "type": "string",
+      "description": "Historical daily candle window used for technical indicators and strategy backtesting.",
+      "enum": ["1y", "2y", "5y"],
+      "enumTitles": ["1 Year", "2 Years (Recommended)", "5 Years"],
+      "default": "2y",
+      "prefill": "2y",
+      "editor": "select"
+    },
+    "fastMa": {
+      "title": "Fast SMA Period",
+      "type": "integer",
+      "description": "Short moving average window for trend-following backtest.",
+      "default": 20,
+      "prefill": 20,
+      "minimum": 5,
+      "maximum": 100
+    },
+    "slowMa": {
+      "title": "Slow SMA Period",
+      "type": "integer",
+      "description": "Long moving average window for trend-following backtest.",
+      "default": 50,
+      "prefill": 50,
+      "minimum": 15,
+      "maximum": 250
+    },
+    "rsiBuyBelow": {
+      "title": "RSI Oversold Buy Threshold",
+      "type": "number",
+      "description": "Buy trigger for the RSI mean-reversion backtest.",
+      "default": 34,
+      "prefill": 34,
+      "minimum": 10,
+      "maximum": 50
+    },
+    "rsiSellAbove": {
+      "title": "RSI Overbought Sell Threshold",
+      "type": "number",
+      "description": "Take-profit trigger for the RSI mean-reversion backtest.",
+      "default": 68,
+      "prefill": 68,
+      "minimum": 50,
+      "maximum": 90
+    },
+    "commissionPct": {
+      "title": "Per-Side Commission (%)",
+      "type": "number",
+      "description": "Trading commission applied to every buy and sell in backtest simulations.",
+      "default": 0.1,
+      "prefill": 0.1,
+      "minimum": 0,
+      "maximum": 2
+    }
+  }
+}
