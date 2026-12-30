@@ -1,0 +1,14 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Output schema of Global Stock, ETF & Crypto Signal + Backtester",
+  "description": "Live technical indicators, momentum signals, and 2-year historical multi-strategy backtest metrics saved to the default dataset.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Signals & Backtest Results",
+      "description": "Dataset items containing live technical signals and 4-strategy historical backtest comparisons per ticker.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
