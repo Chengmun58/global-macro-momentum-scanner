@@ -1,4 +1,6 @@
-# Global Stock, ETF & Crypto Signal Scanner + Strategy Backtester
+# Yahoo Finance Stock, ETF & Crypto Signal + Backtest API
+
+<p align="left"><img src="https://chengmun58.github.io/pulselab-studio-portfolio/icons/macro-backtest.png" alt="Yahoo Finance Stock, ETF & Crypto Signal + Backtest API" width="72" height="72" style="border-radius:14px;" /></p>
 
 One-call quantitative market scanner and historical strategy backtester for **any global ticker supported by Yahoo Finance** — US Stocks & ETFs (`SPY`, `QQQ`, `NVDA`), Europe (`VGK`), Japan (`EWJ`), India (`INDA`), China/HK (`FXI`, `2800.HK`), Bursa Malaysia (`1155.KL`), Gold (`GLD`), Bonds (`TLT`), and Crypto (`BTC-USD`, `ETH-USD`).
 
@@ -53,6 +55,6 @@ for row in client.dataset(run["defaultDatasetId"]).iterate_items():
 ```
 
 ## Pricing & FAQ
-- **Pay-Per-Event:** `$0.005` per run start + `$0.003` per scanned ticker. Zero proxy costs.
+- **Zero Start Fee (Pay-Per-Result):** `$0.00` start fee + `$0.002` per analyzed ticker & 2-year strategy backtest (`$2` per 1,000 tickers). Built-in `$2` default max-charge safety cap and zero proxy costs.
 - **MCP AI Agent Ready:** Ships with `input_schema.json`, `output_schema.json`, and `dataset_schema.json` so LLM research agents can validate technical setups against real historical drawdowns in one tool call.
 - **Disclaimer:** For quantitative research and educational backtesting only; not financial advice.
